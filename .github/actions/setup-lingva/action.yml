@@ -19,10 +19,11 @@ runs:
       with:
         node-version: 26
 
-    - name: Set up pnpm
+    - name: Set up SDK pnpm
       uses: pnpm/action-setup@v4
       with:
-        version: 10.20.0
+        package_json_file: lingva/package.json
+        dest: ${{ runner.temp }}/lingva-sdk-pnpm
 
     - name: Install Lingva dependencies
       shell: bash
@@ -36,7 +37,21 @@ runs:
         pnpm --filter @lingva/core build
         pnpm --filter @lingva/js build
         pnpm --filter @lingva/react build
+        pnpm --filter @lingva/angular build
+        pnpm --filter @lingva/vue build
+        pnpm --filter @lingva/svelte build
         pnpm --filter @lingva/cli build
+
+    - name: Build the native Lingva CLI
+      shell: bash
+      working-directory: lingva
+      run: cargo build --release --locked --package lingva
+
+    - name: Set up demo pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        package_json_file: lingva-demo/package.json
+        dest: ${{ runner.temp }}/lingva-demo-pnpm
 
     - name: Install demo dependencies
       shell: bash

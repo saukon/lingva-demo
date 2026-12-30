@@ -5,12 +5,13 @@ import {
   type DemoLocale,
   type resources,
 } from "@lingva-demo/i18n";
-const { loading, locale, setLocale, t } = useLingva<typeof resources>();
+const lingva = useLingva<typeof resources>();
+const { setLocale, t } = lingva;
 const docsUrl = "https://docs.lingva.dev/installation/vue";
 </script>
 
 <template>
-  <main class="demo-page" :aria-busy="loading">
+  <main class="demo-page" :aria-busy="lingva.loading.value">
     <article class="demo-card">
       <p class="demo-eyebrow">{{ t("demo.eyebrow") }}</p>
       <h1 class="demo-title">{{ t("demo.title") }}</h1>
@@ -27,7 +28,7 @@ const docsUrl = "https://docs.lingva.dev/installation/vue";
           >{{ t("demo.localeLabel") }}
           <select
             class="demo-select"
-            :value="locale"
+            :value="lingva.locale.value"
             @change="
               setLocale(
                 ($event.target as HTMLSelectElement).value as DemoLocale,
