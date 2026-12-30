@@ -36,6 +36,9 @@ runs:
         pnpm --filter @lingva/core build
         pnpm --filter @lingva/js build
         pnpm --filter @lingva/react build
+        pnpm --filter @lingva/angular build
+        pnpm --filter @lingva/vue build
+        pnpm --filter @lingva/svelte build
         pnpm --filter @lingva/cli build
 
     - name: Install demo dependencies
