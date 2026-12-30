@@ -130,7 +130,7 @@ The hosted workflow performs the same operation using the GitHub
 `LINGVA_DEMO_PUBLISH_TOKEN` plus `LINGVA_DEMO_READ_API_KEY` as environment
 secrets. Because the Lingva source
 repository is currently private, also add repository secret
-`LINGVA_REPOSITORY_TOKEN` with read access to `usausoft/lingva`.
+`LINGVA_REPOSITORY_TOKEN` with read access to `saukon/lingva`.
 
 The native demos consume Lingva's source-level Swift, Kotlin, and Flutter SDK
 previews through local package dependencies. All three validate the versioned

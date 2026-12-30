@@ -2,7 +2,7 @@ name: Set up Lingva demo
 description: Checks out and builds the private Lingva SDK before installing the demo.
 inputs:
   repository-token:
-    description: Token that can read the usausoft/lingva repository.
+    description: Token that can read the saukon/lingva repository.
     required: true
 runs:
   using: composite
@@ -10,7 +10,7 @@ runs:
     - name: Check out Lingva SDK source
       uses: actions/checkout@v6
       with:
-        repository: usausoft/lingva
+        repository: saukon/lingva
         path: lingva
         token: ${{ inputs.repository-token }}
 
