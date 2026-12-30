@@ -41,6 +41,11 @@ runs:
         pnpm --filter @lingva/svelte build
         pnpm --filter @lingva/cli build
 
+    - name: Build the native Lingva CLI
+      shell: bash
+      working-directory: lingva
+      run: cargo build --release --locked --package lingva
+
     - name: Install demo dependencies
       shell: bash
       working-directory: lingva-demo
